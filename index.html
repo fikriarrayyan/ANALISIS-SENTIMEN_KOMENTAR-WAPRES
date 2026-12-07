@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis | BiLSTM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>Sentiment<span class="brand-light">AI</span></span>
+    </div>
+    <div class="nav-label">NLP RESEARCH PROJECT</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
+        <h1>Analisis Sentimen<br><span>Komentar Masyarakat</span></h1>
+        <p>
+            Analisis opini masyarakat terhadap isu Gibran Rakabuming Raka
+            menggunakan model deep learning Bidirectional LSTM.
+        </p>
+    </section>
+
+    <section class="workspace">
+        <div class="section-heading">
+            <div>
+                <span class="step-label">01 — INPUT DATA</span>
+                <h2>Masukkan komentar</h2>
+            </div>
+            <span class="model-tag">BiLSTM Model</span>
+        </div>
+
+        <form method="POST" action="/">
+            <label for="comment">Teks komentar</label>
+            <textarea
+                id="comment"
+                name="comment"
+                placeholder="Tuliskan komentar yang ingin dianalisis..."
+                required
+            >{{ comment }}</textarea>
+
+            <div class="form-footer">
+                <span>Masukkan satu komentar untuk setiap analisis.</span>
+                <button type="submit">Analisis Sentimen <span>→</span></button>
+            </div>
+        </form>
+    </section>
+
+    {% if result %}
+    <section class="result-section">
+        <div class="section-heading">
+            <div>
+                <span class="step-label">02 — HASIL ANALISIS</span>
+                <h2>Hasil prediksi model</h2>
+            </div>
+            <span class="status">Analisis selesai</span>
+        </div>
+
+        <div class="result-card">
+            <div class="result-main">
+                <span class="result-caption">KATEGORI SENTIMEN</span>
+                <h3 class="sentiment {{ result.sentiment }}">
+                    {{ result.sentiment|upper }}
+                </h3>
+                <p>Hasil klasifikasi berdasarkan prediksi model BiLSTM.</p>
+            </div>
+
+            <div class="confidence">
+                <span class="result-caption">TINGKAT KEYAKINAN MODEL</span>
+                <strong>{{ "%.2f"|format(result.confidence) }}%</strong>
+                <div class="progress">
+                    <div style="width: {{ result.confidence }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Probabilitas setiap kelas</h3>
+            {% for label, value in result.probabilities.items() %}
+            <div class="probability-row">
+                <div class="probability-info">
+                    <span>{{ label|capitalize }}</span>
+                    <strong>{{ "%.2f"|format(value) }}%</strong>
+                </div>
+                <div class="progress">
+                    <div style="width: {{ value }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="detail-card">
+            <h3>Teks setelah preprocessing</h3>
+            <p class="cleaned-text">{{ result.cleaned_text }}</p>
+        </div>
+    </section>
+    {% endif %}
+
+    <footer>
+        <span>SentimentAI · BiLSTM</span>
+        <span>Natural Language Processing</span>
+    </footer>
+
+</main>
+</body>
+</html>
