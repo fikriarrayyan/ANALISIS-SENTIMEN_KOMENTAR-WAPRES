@@ -1,133 +1,89 @@
-# ANALISIS-SENTIMEN_KOMENTAR-WAPRES
-# Analisis Sentimen Komentar YouTube terhadap Isu Mundurnya Gibran Rakabuming Raka Menggunakan BiLSTM
+# Analisis Sentimen Masyarakat terhadap Pengunduran Diri Wakil Presiden di Media Sosial
 
 ## Deskripsi Proyek
 
-Proyek ini merupakan penerapan Natural Language Processing (NLP) untuk menganalisis sentimen masyarakat terhadap isu mundurnya Gibran Rakabuming Raka melalui komentar pada platform YouTube.
+Proyek ini merupakan penelitian analisis sentimen terhadap komentar masyarakat di YouTube mengenai isu pengunduran diri Gibran Rakabuming Raka sebagai Wakil Presiden.
 
-Penelitian ini menggunakan metode **Bidirectional Long Short-Term Memory (BiLSTM)** untuk mengklasifikasikan komentar ke dalam tiga kategori sentimen, yaitu positif, negatif, dan netral.
+Penelitian ini menggunakan pendekatan Natural Language Processing (NLP) dengan metode **Bidirectional Long Short-Term Memory (BiLSTM)** untuk mengklasifikasikan komentar ke dalam tiga kategori sentimen, yaitu positif, negatif, dan netral.
 
-Proyek ini mencakup proses pengumpulan data melalui web scraping, preprocessing teks, pelabelan sentimen otomatis, pelatihan model, evaluasi, serta implementasi model ke dalam aplikasi web berbasis Flask.
+Pengumpulan data dilakukan secara mandiri menggunakan teknik web scraping pada 10 video YouTube yang relevan dengan topik penelitian.
 
-## Tujuan
+## Tujuan Penelitian
 
-- Mengumpulkan komentar masyarakat dari YouTube menggunakan teknik web scraping.
-- Melakukan preprocessing untuk membersihkan dan mempersiapkan data teks.
-- Mengklasifikasikan sentimen komentar ke dalam kategori positif, negatif, dan netral.
-- Menerapkan model BiLSTM untuk klasifikasi sentimen.
-- Mengimplementasikan model ke dalam aplikasi web untuk melakukan prediksi sentimen terhadap komentar baru.
+1. Mengumpulkan komentar masyarakat dari YouTube menggunakan teknik web scraping.
+2. Melakukan preprocessing untuk membersihkan dan mempersiapkan data teks.
+3. Mengklasifikasikan komentar ke dalam sentimen positif, negatif, dan netral.
+4. Menerapkan metode BiLSTM untuk klasifikasi sentimen.
+5. Mengevaluasi performa model menggunakan metrik evaluasi klasifikasi.
+
+## Keterkaitan dengan Sustainable Development Goals (SDGs)
+
+Penelitian ini memiliki keterkaitan dengan **SDGs 16: Peace, Justice and Strong Institutions (Perdamaian, Keadilan, dan Kelembagaan yang Tangguh)**, khususnya Target 16.7.
+
+Target 16.7 mendorong pengambilan keputusan yang responsif, inklusif, partisipatif, dan representatif.
+
+Melalui analisis sentimen komentar YouTube, penelitian ini berupaya memahami berbagai tanggapan dan ekspresi pendapat masyarakat terhadap isu kepemimpinan publik di ruang digital.
+
+Penelitian ini mendukung pemahaman terhadap partisipasi publik melalui pemanfaatan teknologi NLP, meskipun tidak mengukur secara langsung pencapaian Target SDGs 16.7.
 
 ## Dataset
 
-Dataset diperoleh melalui proses scraping komentar dari 10 video YouTube yang berkaitan dengan topik penelitian.
+Dataset diperoleh melalui proses web scraping dari 10 video YouTube.
 
 | Keterangan | Jumlah |
 |---|---:|
-| Jumlah komentar sebelum penghapusan duplikat | 899 |
-| Duplikat yang dihapus | 5 |
-| Jumlah data akhir | 894 |
-| Data latih | 715 |
-| Data uji | 179 |
+| Komentar awal hasil scraping | 899 |
+| Komentar duplikat yang dihapus | 5 |
+| Dataset akhir | 894 |
+| Data training | 715 |
+| Data testing | 179 |
 
-Pelabelan sentimen dilakukan secara otomatis menggunakan model pretrained `w11wo/indonesian-roberta-base-sentiment-classifier`. Dengan demikian, label yang digunakan merupakan pseudo-label hasil prediksi model tersebut.
+Dataset akhir digunakan untuk proses preprocessing, pelabelan, pelatihan, dan pengujian model.
 
-## Metode Penelitian
+## Metodologi
 
-Tahapan penelitian yang dilakukan:
+### 1. Web Scraping
 
-1. **Web Scraping**  
-   Mengumpulkan komentar YouTube yang berkaitan dengan topik penelitian.
+Mengumpulkan komentar publik dari 10 video YouTube yang relevan dengan topik penelitian.
 
-2. **Preprocessing**  
-   Membersihkan teks melalui case folding, penghapusan URL dan karakter yang tidak diperlukan, stopword removal, serta stemming menggunakan Sastrawi.
+### 2. Preprocessing
 
-3. **Pelabelan Sentimen**  
-   Memberikan label positif, negatif, dan netral secara otomatis menggunakan model pretrained Indo-RoBERTa.
+Tahapan pengolahan teks meliputi:
 
-4. **Tokenisasi dan Padding**  
-   Mengubah teks menjadi urutan angka menggunakan tokenizer dan melakukan padding dengan panjang maksimum 100 token.
+- Case Folding: mengubah seluruh teks menjadi huruf kecil.
+- Cleaning: menghapus URL, mention, hashtag, angka, dan simbol yang tidak diperlukan.
+- Stopword Removal: menghapus kata-kata umum yang kurang memberikan informasi penting.
+- Stemming: mengubah kata berimbuhan menjadi kata dasar menggunakan Sastrawi.
 
-5. **Pembagian Dataset**  
-   Membagi data menjadi 715 data latih dan 179 data uji.
+Kata negasi seperti "tidak", "bukan", "belum", "jangan", dan "tanpa" dipertahankan.
 
-6. **Pemodelan BiLSTM**  
-   Melatih model Bidirectional Long Short-Term Memory untuk melakukan klasifikasi sentimen.
+### 3. Pelabelan Sentimen
 
-7. **Evaluasi Model**  
-   Mengevaluasi performa model menggunakan accuracy, precision, recall, F1-score, dan confusion matrix.
+Pelabelan dilakukan secara otomatis menggunakan model pretrained:
 
-8. **Implementasi Website**  
-   Mengintegrasikan model ke aplikasi web berbasis Flask untuk melakukan prediksi sentimen terhadap komentar baru.
+`w11wo/indonesian-roberta-base-sentiment-classifier`
 
-## Hasil Evaluasi
+Hasil pelabelan berupa tiga kelas, yaitu positif, negatif, dan netral.
 
-Model BiLSTM memperoleh hasil evaluasi sebagai berikut:
+Label yang dihasilkan merupakan pseudo-label, bukan anotasi manual oleh manusia.
 
-| Metrik | Hasil |
-|---|---:|
-| Accuracy | 58,10% |
-| Weighted Precision | 68,12% |
-| Weighted Recall | 58,10% |
-| Weighted F1-Score | 60,61% |
+### 4. Pembagian Dataset
 
-Hasil tersebut menunjukkan bahwa model mampu melakukan klasifikasi sentimen, tetapi performanya masih memiliki keterbatasan, terutama dalam mengenali kelas netral dan positif.
+Dataset dibagi menggunakan stratified split dengan rasio 80% data training dan 20% data testing.
 
-## Teknologi yang Digunakan
+- Training: 715 komentar.
+- Testing: 179 komentar.
+- Data training terdiri dari 572 data fit dan 143 data validasi.
 
-- Python
-- Google Colab
-- Pandas dan NumPy
-- TensorFlow dan Keras
-- NLTK
-- Sastrawi
-- Indo-RoBERTa
-- Flask
-- HTML dan CSS
-- GitHub
+Panjang urutan input dibatasi maksimal 100 token.
 
-## Struktur Repository
+### 5. Pemodelan BiLSTM
 
-File proyek disimpan pada direktori utama repository:
+Model menggunakan arsitektur Bidirectional LSTM dengan konfigurasi utama:
 
-- `Colab_Gibran_BiLSTM_FINAL_FIKS.ipynb` — Notebook penelitian mulai dari pengolahan data hingga pengujian model.
-- `app.py` — Program utama aplikasi web Flask.
-- `model_bilstm.keras` — Model BiLSTM yang telah dilatih.
-- `tokenizer.json` — Konfigurasi tokenizer.
-- `config.json` — Konfigurasi model dan pemetaan label.
-- `index.html` — Antarmuka aplikasi web.
-- `style.css` — Tampilan dan desain aplikasi web.
-- `requirements.txt` — Daftar dependensi Python.
-- `run_windows.bat` — File untuk membantu menjalankan aplikasi pada Windows.
-
-## Cara Menjalankan Website
-
-1. Pastikan Python sudah terpasang.
-2. Instal dependensi yang tercantum dalam `requirements.txt`.
-3. Pastikan seluruh file model dan file pendukung tersedia pada lokasi yang sesuai dengan konfigurasi `app.py`.
-4. Jalankan aplikasi menggunakan perintah:
-
-   ```bash
-   python app.py
-   ```
-
-5. Buka browser dan akses:
-
-   ```text
-   http://127.0.0.1:5000
-   ```
-
-## Keterbatasan Penelitian
-
-- Data penelitian hanya berasal dari komentar pada 10 video YouTube.
-- Pelabelan sentimen menggunakan model pretrained sehingga belum merupakan anotasi manual oleh manusia.
-- Jumlah data relatif terbatas.
-- Performa klasifikasi masih dapat ditingkatkan melalui pengembangan dataset dan metode pemodelan.
-
-## Penutup
-
-Proyek ini diharapkan dapat menjadi penerapan NLP dalam mengidentifikasi kecenderungan opini masyarakat melalui media sosial, khususnya komentar YouTube.
-
----
-
-**Proyek Akademik — Natural Language Processing (NLP)**  
-**Metode: Bidirectional Long Short-Term Memory (BiLSTM)**
+- Embedding dimension: 64.
+- Bidirectional LSTM: 32 unit pada setiap arah.
+- Dropout: 0,4.
+- Dense layer: 32 neuron dengan aktivasi ReLU.
+- Dropout: 0,2.
+- Output: Soft
