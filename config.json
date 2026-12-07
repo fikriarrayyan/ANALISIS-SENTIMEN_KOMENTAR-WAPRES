@@ -1,0 +1,8 @@
+{
+    "max_len": 100,
+    "nama_label": {
+        "0": "negatif",
+        "1": "netral",
+        "2": "positif"
+    }
+}
